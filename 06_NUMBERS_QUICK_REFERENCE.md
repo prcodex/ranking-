@@ -47,7 +47,7 @@ The single sheet a curator edits in production:
 ```
 source_id      classification  domain   priority  class  macro  geo  entity_name
 ─────────────────────────────────────────────────────────────────────────────────
-gs_research    macro           macro    high      3      5      2    goldman
+bn1_research    macro           macro    high      3      5      2    banknews1
 brentdonnelly  macro           macro    high      3      5      2    donnelly
 ianbremmer     macro           macro    high      3      3      5    bremmer
 javierblas     macro           macro    high      3      4      5    blas
@@ -76,8 +76,8 @@ A typical Telegram response footer (when debugging is on):
 ```
 [domain: macro | searched: 169,432/307,118 | si: 0.6 | M·macro_pct + G·geo_pct = 4.6/5 | freshness: 0.91]
 [v3 weights: sem=0.37, src=0.48, fre=0.15]
-[entity: goldman | mode: anchor | direct: 6 | cited: 3]
-[top 5 sources: gs_research, gs_markets, codex_gs_top_of_mind_nathan, reuters, bloomberg]
+[entity: banknews1 | mode: anchor | direct: 6 | cited: 3]
+[top 5 sources: bn1_research, bn1_markets, codex_bn1_top_of_mind, reuters, bloomberg]
 ```
 
 The footer **shows every number** the system used for that query. This is the system being transparent about its own ranking — and the input to the `#issue` correction loop when something looks wrong.
@@ -86,7 +86,7 @@ The footer **shows every number** the system used for that query. This is the sy
 
 | User-visible | Internal |
 |---|---|
-| "Goldman says X (today)" | `entity_name = goldman`, `direct_row`, `final_score = 1.31` |
+| "BankNews1 says X (today)" | `entity_name = banknews1`, `direct_row`, `final_score = 1.31` |
 | "Bremmer notes Y (4h ago)" | `entity_anchor_top`, `boost_multiplier · scope_multiplier = 1.5` |
 | "Reuters confirms Z" | `M=4, G=3`, `priority=normal`, `final_score = 0.83` |
 

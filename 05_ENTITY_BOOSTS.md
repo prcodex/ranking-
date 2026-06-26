@@ -57,9 +57,9 @@ This is the core decision: **how aggressively does naming this entity reshape th
 |---|---|---|
 | `incidental` | No injection. Entity name detected, but only naturally-matching rows are shown. | An entity that's frequently mentioned by others but rarely the primary source. ("Citi" before Citi got a Twitter feed.) |
 | `boost` | Inject ~5 rows from the entity's `source_ids`. Append-then-rerank with rest. | The default. ~80% of entities use this. |
-| `anchor` | Inject up to `max_boost_rows` rows (typically 10). 60% from entity's own feed, 40% citing the entity. Boosted to the **top** of results. | Authoritative entity on the topic. Goldman on Fed, Gavekal on China, Blas on oil. |
+| `anchor` | Inject up to `max_boost_rows` rows (typically 10). 60% from entity's own feed, 40% citing the entity. Boosted to the **top** of results. | Authoritative entity on the topic. BankNews1 on Fed, Provider2 on China, Blas on oil. |
 
-The decision rule (from `scoring_config.md`): a `boost` entity *upgrades to `anchor`* when the Haiku classifier's `source_importance` exceeds the entity's `importance_threshold`. So "Goldman on rates?" (si=0.6) flips Goldman to anchor mode; "Macro news, any Goldman take?" (si=0.3) leaves it in boost mode.
+The decision rule (from `scoring_config.md`): a `boost` entity *upgrades to `anchor`* when the Haiku classifier's `source_importance` exceeds the entity's `importance_threshold`. So "BankNews1 on rates?" (si=0.6) flips BankNews1 to anchor mode; "Macro news, any BankNews1 take?" (si=0.3) leaves it in boost mode.
 
 ## C) DIRECT vs. CITED rows
 
@@ -70,9 +70,9 @@ The boost has two flavors of injection, distinguished by *who* said the thing:
 
 Direct rows rank above cited. The 60/40 ratio is the default split for `anchor` mode. This is a curated balance: direct gives the entity's own voice; cited gives external validation and price action that doesn't quote the entity directly.
 
-For a query like "What does Goldman think about Fed?":
-- Direct: Goldman's own emails, top-of-mind notes, tweets from gs_research/gs_markets.
-- Cited: Reuters covering "Goldman raised its Fed forecast", Bloomberg quoting Hatzius, etc.
+For a query like "What does BankNews1 think about Fed?":
+- Direct: BankNews1's own emails, top-of-mind notes, tweets from bn1_research/bn1_markets.
+- Cited: Reuters covering "BankNews1 raised its Fed forecast", Bloomberg quoting BankNews1 chief economist, etc.
 
 Both end up in the response. The synthesizer (Sonnet) is told to attribute claims to *the entity* when the source row is from the entity's own feed, and to attribute to *the citing publication* when the row only mentions the entity.
 

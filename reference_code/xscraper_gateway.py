@@ -74,7 +74,7 @@ FALLBACK_ACCOUNTS = {
         'JavierBlas', 'robin_j_brooks', 'LizAnnSonders', 'donnelly_brent',
         'biancoresearch', 'AndreasSteno', 'ExanteData', 'conorsen',
         'charliebilello', 'jimbianco', 'TheStalwart', 'EconBerger',
-        'michaelxpettis', 'Fullcarry', 'jmhorp', 'GoldmanSachs',
+        'michaelxpettis', 'Fullcarry', 'jmhorp', 'BankNews1',
         'PantheonMacro', 'federalreserve', 'Brad_Setser', 'SecScottBessent',
     ],
     'brazil': [
@@ -89,7 +89,7 @@ FALLBACK_ACCOUNTS = {
 FALLBACK_VIP = {
     'deitaone', 'firstsquawk', 'financialjuice', 'zerohedge',
     'nicktimiraos', 'elerianm', 'ianbremmer', 'javierblas',
-    'robin_j_brooks', 'goldmansachs', 'lisaabramowicz1', 'jimbianco',
+    'robin_j_brooks', 'banknews1', 'lisaabramowicz1', 'jimbianco',
     'cnbcnow', 'unusual_whales', 'brad_setser', 'secscottbessent',
     'charliebilello', 'donnelly_brent', 'michaelxpettis', 'pantheonmacro',
 }

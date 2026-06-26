@@ -102,7 +102,7 @@ Concretely, in production:
 - `ai_score = 1` → spam, retweet farm, automated repost. Vast majority filtered by regex.
 - `ai_score = 3-4` → general business news from a financial account, but not market-moving. Earnings of a small company, M&A news.
 - `ai_score = 5-6` → analyst commentary, opinion. "Why I think the Fed will be patient." Real signal but not breaking.
-- `ai_score = 7-8` → market-moving data or material analyst takes. NFP print reaction, Donnelly Friday Speedrun, Goldman top-of-mind.
+- `ai_score = 7-8` → market-moving data or material analyst takes. NFP print reaction, Donnelly Friday Speedrun, BankNews1 top-of-mind.
 - `ai_score = 9-10` → Fed decision, FOMC statement, central bank surprise, Treasury announcement. Rare.
 
 ---
@@ -184,13 +184,13 @@ If you're porting this: pick one scale, document it, and stick with it. The less
 
 ## C) Edge cases worth knowing
 
-### Email research (Goldman, Donnelly, Vital, Itaú, Substack ×16)
+### Email research (BankNews1, Donnelly, Provider1, Itaú, Substack ×16)
 
-Emails are pulled by per-source scripts (`gs_haiku`, `brent_donnelly`, etc.) on Gateway. They go through a **Haiku CLEANING** pass (extracts the actual research text from the email HTML wrapper, removes legal disclaimers, isolates the chart titles) but they do **not** go through `macro_ranker.py`. The implicit assumption: if Pedro subscribed to a Goldman macro-research email, every email is on-topic by definition. The cleaning step exists to make the *content* readable, not to grade *relevance*.
+Emails are pulled by per-source scripts (`gs_haiku`, `brent_donnelly`, etc.) on Gateway. They go through a **Haiku CLEANING** pass (extracts the actual research text from the email HTML wrapper, removes legal disclaimers, isolates the chart titles) but they do **not** go through `macro_ranker.py`. The implicit assumption: if Pedro subscribed to a BankNews1 macro-research email, every email is on-topic by definition. The cleaning step exists to make the *content* readable, not to grade *relevance*.
 
 This is the cousin of the VIP bypass at the tweet level: a curated subscription doesn't need a grader.
 
-### PDFs from Google Drive (Goldman / UBS / Gavekal / JPM / MS / Pantheon / Citi / HSBC / Barclays / BofA / Santander)
+### PDFs from Google Drive (BankNews1 / BankNews2 / Provider2 / JPM / MS / Pantheon / Citi / HSBC / Barclays / BofA / Santander)
 
 PDFs go through Sonnet VLM extraction (Brent Donnelly's Friday Speedrun is the classic example — charts + commentary). They get tagged with the source name and inserted directly. Again, **no relevance gate** — the cost was already paid in subscribing to the research.
 

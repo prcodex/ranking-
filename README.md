@@ -12,7 +12,7 @@ It covers both **inputs**:
 - **macro** (rates, central banks, FX, equities, commodities, fiscal)
 - **geo** (Iran, Israel, Hormuz, China, Russia, conflict zones)
 
-> Throughout: source/feed names are kept (DeItaone, Goldman, Bremmer, JPOST, etc.) so you can map words back to your own corpus. API keys are referenced by env-var name only — no secrets in this repo.
+> Throughout: source/feed names are kept (DeItaone, BankNews1, Bremmer, JPOST, etc.) so you can map words back to your own corpus. API keys are referenced by env-var name only — no secrets in this repo.
 
 ---
 
@@ -29,7 +29,7 @@ It covers both **inputs**:
    ```
    final_score = semantic·sem_w + source·src_w + freshness·0.15
    ```
-   where `sem_w` and `src_w` slide with the Haiku classifier's `source_importance` (0.0 → 0.8). All the numbers explained, including the four worked examples ("What happened overnight?" → "Only Goldman on inflation").
+   where `sem_w` and `src_w` slide with the Haiku classifier's `source_importance` (0.0 → 0.8). All the numbers explained, including the four worked examples ("What happened overnight?" → "Only BankNews1 on inflation").
 
 4. **[`04_MACRO_VS_GEO.md`](./04_MACRO_VS_GEO.md)** — how the **same** macro pool serves both lenses.
    The per-source **M score (1-5)** and **G score (1-5)** in the 8567 dashboard are blended at query time by the classifier's `macro_pct` / `geo_pct`. There is no separate "geo" domain in the vector DB — geo is a *projection* of the macro pool, not a partition.
@@ -52,7 +52,7 @@ When a tweet or headline arrives, M3xA stamps it with a **Haiku-judged 1-10 macr
 The architecture was chosen for three reasons:
 
 1. **Pre-filter > post-rank.** A junky tweet eats compute at every later stage; a Haiku 1-10 score at ingestion lets the system bypass low-signal items cheaply, before vectorization.
-2. **Query-conditional weights > static weights.** "Iran war impact on oil" and "What does Goldman think about rates?" need different priors over the same corpus. A small classifier output (3 floats) lets one formula serve both.
+2. **Query-conditional weights > static weights.** "Iran war impact on oil" and "What does BankNews1 think about rates?" need different priors over the same corpus. A small classifier output (3 floats) lets one formula serve both.
 3. **Per-source M/G > per-source category.** A source is rarely *only* macro or *only* geo. Bremmer is both. The dashboard lets a curator say "Bremmer macro=3, geo=5" and the formula handles the rest.
 
 Read on for the layers.

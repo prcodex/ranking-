@@ -7,9 +7,9 @@ flowchart LR
     subgraph IN ["Inputs"]
         T[Twitter accounts<br/>~185 via 8551 Sources Manager]
         R[RSS / wire feeds<br/>BBG · WSJ · FT · MW · RTRS · JPOST · BARN]
-        E[Email research<br/>GS · Donnelly · Vital · Itau · Substack ×16 · ANZ]
+        E[Email research<br/>GS · Donnelly · Provider1 · Itau · Substack ×16 · ANZ]
         W[Web scrapers<br/>Reuters · ZH · MNI · FA · Atlantic · TWZ · BCA · NYT Iran · Blas]
-        D[PDFs<br/>Goldman · UBS · Gavekal · JPM · MS · Pantheon · Citi · HSBC · Barclays]
+        D[PDFs<br/>BankNews1 · BankNews2 · Provider2 · JPM · MS · Pantheon · Citi · HSBC · Barclays]
     end
 
     subgraph S1 ["Stage 1 — Source allowlist (binary)"]
@@ -121,7 +121,7 @@ Then the result is multiplied by the `priority` multiplier (1.5× / 1.0× / 0.5�
 | `geo_pct` from classifier | ~0.1 | ~0.7 |
 | Effective source weight per item | `M · 0.9 + G · 0.1` | `M · 0.3 + G · 0.7` |
 | Soul layer | `soul_global.md` | `soul_global.md` + `soul_iran.md` (when Iran-related) |
-| Entity overlay | macro entities (Goldman, Donnelly…) | geo entities (Bremmer, Blas, Trofimov, Marandi…) |
+| Entity overlay | macro entities (BankNews1, Donnelly…) | geo entities (Bremmer, Blas, Trofimov, Marandi…) |
 | Tier 1 agent data injected | markets dashboard | iran_proxies + hormuz_monitor + conflict_tracker + polymarket |
 
 The bot looks like a different system per lens, but it's the **same vector pool and the same formula** — only the three classifier floats and the entity overlay change.

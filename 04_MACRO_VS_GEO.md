@@ -17,7 +17,7 @@ Three reasons:
 Both live in `source_classifications.db`, both are integers `1-5`, both are editable inline via the 8567 weights dashboard.
 
 `M` = "How much should this source's content count when the query is about macro/markets?"
-- `M = 5`: pure macro source. Goldman, UBS, Gavekal, Donnelly, Vital Knowledge, Itaú macro, ANZ research, BBG, WSJ, FT.
+- `M = 5`: pure macro source. BankNews1, BankNews2, Provider2, Donnelly, Provider1, Itaú macro, ANZ research, BBG, WSJ, FT.
 - `M = 4`: macro-leaning but not exclusive. Reuters, MNI, Foreign Affairs, ZeroHedge.
 - `M = 3`: dual-use. Bremmer, JPOST, NYT Iran, BCA Research.
 - `M = 2`: incidental macro. The War Zone, Al Jazeera, Anadolu, Xinhua.
@@ -27,7 +27,7 @@ Both live in `source_classifications.db`, both are integers `1-5`, both are edit
 - `G = 5`: pure geo source. Bremmer, JPOST, Al Jazeera, Anadolu, Xinhua, The War Zone, Iran International, Trofimov, Marandi, Vali Nasr, Alhajji (oil-geo), Pape, Jacobs ICG.
 - `G = 4`: strong geo coverage. Blas (oil + sanctions), Foreign Affairs, Foreign Policy, NYT Iran.
 - `G = 3`: regular geo coverage embedded in macro context. Bloomberg, WSJ, FT, Reuters.
-- `G = 2`: occasional geo angle. Goldman top-of-mind, MNI.
+- `G = 2`: occasional geo angle. BankNews1 top-of-mind, MNI.
 - `G = 1`: no meaningful geo coverage. Most equity-focused desks.
 
 **Single-classification sources are rare.** Most sources have both numbers > 1. The realism: a Bloomberg analyst tweeting about a Treasury auction is `M=5, G=2`; the same analyst tweeting about Iran sanctions is *also* `M=5, G=2`, and the *query* dictates whether that content is weighted up or down.
@@ -40,11 +40,11 @@ Here are ~30 sources with their dashboard ratings, organized by their effective 
 
 | Source | M | G | priority | Why |
 |---|---|---|---|---|
-| Goldman Sachs (email + drive + tweets) | 5 | 2 | high | Macro research desk |
-| UBS (drive + podcast) | 5 | 1 | high | Macro research |
-| Gavekal | 5 | 2 | high | Macro newsletter |
+| BankNews1 (email + drive + tweets) | 5 | 2 | high | Macro research desk |
+| BankNews2 (drive + podcast) | 5 | 1 | high | Macro research |
+| Provider2 | 5 | 2 | high | Macro newsletter |
 | Donnelly / Spectra Markets | 5 | 2 | high | FX + rates daily |
-| Vital Knowledge | 5 | 2 | high | Pre-market macro |
+| Provider1 | 5 | 2 | high | Pre-market macro |
 | Itaú macro / global / inflation | 5 | 1 | high | Bank macro research |
 | ANZ "5 in 5" | 5 | 1 | high | AU/NZ macro |
 | MNI Markets | 5 | 2 | normal | Fed/ECB news wire |
@@ -155,9 +155,9 @@ So Brazil gets `domain = 'brazil'` and a pre-filter. Geo doesn't, because the le
 
 Failure modes seen in production:
 
-- **Source mis-rated**: someone gives Bremmer `M = 5, G = 5`. Suddenly Bremmer outranks Goldman on a Fed query. Fix: revisit ratings periodically; the dashboard makes this a one-click edit.
-- **Classifier wrong**: query "Fed reaction to Iran strike" — classifier says `macro_pct = 0.3, geo_pct = 0.7` (geo-heavy because of Iran), but the user wanted Fed analysis. Symptom: Bremmer outranks Goldman. Fix: the classifier prompt is editable; add an example or refine the rubric.
-- **Both wrong**: nothing in the ranking can rescue this. Fall back on entity boost — if "Goldman" was named in the query, the entity overlay (next doc) forces a Goldman row injection regardless of source_score.
+- **Source mis-rated**: someone gives Bremmer `M = 5, G = 5`. Suddenly Bremmer outranks BankNews1 on a Fed query. Fix: revisit ratings periodically; the dashboard makes this a one-click edit.
+- **Classifier wrong**: query "Fed reaction to Iran strike" — classifier says `macro_pct = 0.3, geo_pct = 0.7` (geo-heavy because of Iran), but the user wanted Fed analysis. Symptom: Bremmer outranks BankNews1. Fix: the classifier prompt is editable; add an example or refine the rubric.
+- **Both wrong**: nothing in the ranking can rescue this. Fall back on entity boost — if "BankNews1" was named in the query, the entity overlay (next doc) forces a BankNews1 row injection regardless of source_score.
 
 The system's robustness comes from having three orthogonal mechanisms (semantic, source_score, entity overlay) that overlap. If any one fails, the others usually compensate.
 

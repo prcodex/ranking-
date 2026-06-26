@@ -49,9 +49,9 @@ Output three additional fields:
 
 3. source_importance (float 0.0-0.8): How much does source identity matter for this query.
    0.0 = generic query, content matters most ("what happened overnight?")
-   0.3 = entity mentioned as secondary interest ("latest news, any views from Goldman?")
-   0.6 = entity is the primary focus ("what does Goldman think about rates?")
-   0.8 = exclusive source request ("only Goldman research on inflation")
+   0.3 = entity mentioned as secondary interest ("latest news, any views from BankNews1?")
+   0.6 = entity is the primary focus ("what does BankNews1 think about rates?")
+   0.8 = exclusive source request ("only BankNews1 research on inflation")
 ```
 
 Calibration examples baked into the prompt (these are the ground-truth anchors):
@@ -59,11 +59,11 @@ Calibration examples baked into the prompt (these are the ground-truth anchors):
 | Query | macro_pct | geo_pct | source_importance |
 |---|---|---|---|
 | "Fed rate outlook" | 0.95 | 0.05 | 0.0 |
-| "What does Goldman think about inflation?" | 0.95 | 0.05 | 0.6 |
+| "What does BankNews1 think about inflation?" | 0.95 | 0.05 | 0.6 |
 | "Iran war impact on oil" | 0.35 | 0.65 | 0.0 |
-| "Latest news, any views from Goldman?" | 0.80 | 0.20 | 0.3 |
+| "Latest news, any views from BankNews1?" | 0.80 | 0.20 | 0.3 |
 | "What happened overnight?" | 0.70 | 0.30 | 0.0 |
-| "Only Gavekal research on China" | 0.80 | 0.20 | 0.8 |
+| "Only Provider2 research on China" | 0.80 | 0.20 | 0.8 |
 | "What is Bremmer saying about Iran?" | 0.10 | 0.90 | 0.6 |
 | "Brazil fiscal outlook" | 0.90 | 0.10 | 0.0 |
 
@@ -76,9 +76,9 @@ The slide of `sem_w` vs. `src_w` is the heart of v3. Here are the four anchor po
 | Archetype | `si` | `sem_w` | `src_w` | `fre_w` | Behavioral meaning |
 |---|---|---|---|---|---|
 | Pure content | 0.0 | **0.70** | 0.15 | 0.15 | "What happened overnight?" — return best content from anyone |
-| Content with a hint | 0.3 | 0.54 | 0.32 | 0.15 | "Latest news, any views from Goldman?" — overview first, Goldman nudged up |
-| Source-anchored | 0.6 | 0.37 | **0.48** | 0.15 | "What does Goldman think about rates?" — Goldman dominates rank |
-| Exclusive source | 0.8 | 0.26 | **0.59** | 0.15 | "Only Goldman research on inflation" — almost only Goldman |
+| Content with a hint | 0.3 | 0.54 | 0.32 | 0.15 | "Latest news, any views from BankNews1?" — overview first, BankNews1 nudged up |
+| Source-anchored | 0.6 | 0.37 | **0.48** | 0.15 | "What does BankNews1 think about rates?" — BankNews1 dominates rank |
+| Exclusive source | 0.8 | 0.26 | **0.59** | 0.15 | "Only BankNews1 research on inflation" — almost only BankNews1 |
 
 Visually:
 
@@ -93,7 +93,7 @@ xychart-beta
 
 (Top line = `sem_w`, bottom = `src_w`. They cross at `si ≈ 0.5`.)
 
-The reason `si` caps at 0.8 (not 1.0): even on "only Goldman research", you don't want the **semantic** term to fully disappear. Cutting it would let an off-topic Goldman email rank above an on-topic Goldman email. The 0.26 floor keeps semantic anchoring meaningful.
+The reason `si` caps at 0.8 (not 1.0): even on "only BankNews1 research", you don't want the **semantic** term to fully disappear. Cutting it would let an off-topic BankNews1 email rank above an on-topic BankNews1 email. The 0.26 floor keeps semantic anchoring meaningful.
 
 ## D) The source_score — where macro vs. geo enters
 
@@ -144,7 +144,7 @@ def compute_freshness(doc_time, window_start, window_end):
 Newest = `1.0`, oldest = `0.5`. Linear, not exponential. And the weight on freshness is **always 15%**, regardless of `si`.
 
 Why so gentle?
-- An aggressive freshness decay would push out yesterday's Goldman note in favor of today's wire blip. That's the opposite of what a research-grade agent should do.
+- An aggressive freshness decay would push out yesterday's BankNews1 note in favor of today's wire blip. That's the opposite of what a research-grade agent should do.
 - The query-time **window** (e.g. last 24h, last 7d) is the primary recency control. Items outside the window simply aren't in the candidate set. Within the window, freshness is a tiebreaker.
 
 There's a separate `time_decay` knob in `scoring_config.md` (half-life 48h) that is **currently disabled** (`enabled: false`). It's there as a future option but the linear `compute_freshness` is the live function.
@@ -199,9 +199,9 @@ Classifier outputs:
 |---|---|---|---|---|---|---|---|
 | A (Blas) | 4 | 5 | high | 0.30 | 0.81 | 0.30·0.70 + 0.81·0.15 + 0.92·0.15 = **0.47** | 0.71 |
 | B (Reuters) | 4 | 3 | normal | 0.81 | 0.79 | 0.81·0.70 + 0.79·0.15 + 0.95·0.15 = **0.83** | 0.83 |
-| D (Goldman email) | 5 | 2 | high | 0.85 | 0.97 | 0.85·0.70 + 0.97·0.15 + 0.85·0.15 = **0.87** | **1.31** |
+| D (BankNews1 email) | 5 | 2 | high | 0.85 | 0.97 | 0.85·0.70 + 0.97·0.15 + 0.85·0.15 = **0.87** | **1.31** |
 
-Now Goldman dominates, Reuters second, Blas drops to the bottom — exactly because the query is macro-heavy and Blas's `M = 4` doesn't compensate for the off-topic semantic score.
+Now BankNews1 dominates, Reuters second, Blas drops to the bottom — exactly because the query is macro-heavy and Blas's `M = 4` doesn't compensate for the off-topic semantic score.
 
 **Same corpus, same formula, completely different ranking** — and you can see exactly why.
 
